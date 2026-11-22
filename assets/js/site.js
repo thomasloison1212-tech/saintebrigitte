@@ -180,11 +180,11 @@
       '<div><a class="marque marque--blason" href="index.html" style="color:var(--vert)"><img src="assets/img/blason.svg" alt="' + T("Armoiries de Sainte-Brigitte", "Armoù Santez-Berc'hed") + '" width="48" height="58"><span><span class="marque__nom">' + echap(C.nom) + '</span><span class="marque__sous">' + echap(C.nomBreton) + "</span></span></a>" +
       '<p class="pied__devise">' + T("Etre lenn ha koad.", "Entre lac et forêt.") + "</p>" +
       '<p style="color:var(--gris)">' + T("Entre lac et forêt, au cœur de la Bretagne.", "Etre lenn ha koad, e kreiz Breizh.") + "</p></div>" +
-      "<div><h4>" + T("Mairie", "Ti-kêr") + "</h4><ul><li>" + echap(M.adresse) + "</li><li>" + echap(M.codePostal + " " + M.ville) + '</li><li><a href="tel:' + echap((M.telephone || "").replace(/\s/g, "")) + '">' + echap(M.telephone) + '</a></li><li><a href="mailto:' + echap(M.email) + '">' + echap(M.email) + "</a></li></ul></div>" +
-      "<div><h4>" + T("Horaires", "Eurioù digeriñ") + "</h4><ul>" + h + "</ul></div>" +
-      "<div><h4>" + T("Raccourcis", "Berradennoù") + '</h4><ul><li><a href="demarches.html#salle">' + T("Salle des fêtes", "Sal ar gouelioù") + '</a></li><li><a href="decouvrir.html#camping">' + T("Camping municipal", "Kampin ar gumun") + '</a></li><li><a href="bibliotheque.html">' + T("Bibliothèque", "Levraoueg") + '</a></li><li><a href="covoiturage.html">' + T("Covoiturage", "Kenweturiñ") + '</a></li><li><a href="vie-locale.html#bulletins">' + T("Bulletins", "Kannadigoù") + '</a></li><li><a href="https://www.pontivy-communaute.bzh" rel="noopener">Pontivy Communauté</a></li><li><a href="#" data-ticket>' + T("Signaler une erreur", "Kemenn ur fazi") + "</a></li></ul></div>" +
+      "<div><h2>" + T("Mairie", "Ti-kêr") + "</h2><ul><li>" + echap(M.adresse) + "</li><li>" + echap(M.codePostal + " " + M.ville) + '</li><li><a href="tel:' + echap((M.telephone || "").replace(/\s/g, "")) + '">' + echap(M.telephone) + '</a></li><li><a href="mailto:' + echap(M.email) + '">' + echap(M.email) + "</a></li></ul></div>" +
+      "<div><h2>" + T("Horaires", "Eurioù digeriñ") + "</h2><ul>" + h + "</ul></div>" +
+      "<div><h2>" + T("Raccourcis", "Berradennoù") + '</h2><ul><li><a href="demarches.html#salle">' + T("Salle des fêtes", "Sal ar gouelioù") + '</a></li><li><a href="decouvrir.html#camping">' + T("Camping municipal", "Kampin ar gumun") + '</a></li><li><a href="bibliotheque.html">' + T("Bibliothèque", "Levraoueg") + '</a></li><li><a href="covoiturage.html">' + T("Covoiturage", "Kenweturiñ") + '</a></li><li><a href="vie-locale.html#bulletins">' + T("Bulletins", "Kannadigoù") + '</a></li><li><a href="https://www.pontivy-communaute.bzh" rel="noopener">Pontivy Communauté</a></li><li><a href="#" data-ticket>' + T("Signaler une erreur", "Kemenn ur fazi") + "</a></li></ul></div>" +
       "</div>" +
-      '<div class="pied__bas"><span>© ' + new Date().getFullYear() + " " + T("Commune de ", "Kumun ") + echap(T(C.nom, C.nomBreton)) + '</span><ul><li><a href="mentions-legales.html">' + T("Mentions légales", "Evezhiadennoù lezennel") + '</a></li><li><a href="mentions-legales.html#accessibilite">' + T("Accessibilité : partiellement conforme", "Haezadusted : diouzh al lezenn en un doare darnel") + "</a></li></ul></div>" +
+      '<div class="pied__bas"><span>© ' + new Date().getFullYear() + " " + T("Commune de ", "Kumun ") + echap(T(C.nom, C.nomBreton)) + '</span><ul><li><a href="mentions-legales.html">' + T("Mentions légales", "Evezhiadennoù lezennel") + '</a></li><li><a href="accessibilite.html">' + T("Accessibilité : non conforme", "Haezadusted : n'eo ket klok") + "</a></li></ul></div>" +
       (credits ? '<p class="pied__credits">' + T("Photos", "Luc'hskeudennoù") + " : " + credits + " (Wikimedia Commons)</p>" : "") +
       "</div></footer>";
   }
@@ -861,7 +861,7 @@
     var CV = S.covoiturage || {}, trajets = CV.trajets || [], tel = (M.telephone || "");
     var TYPES = {
       propose: { nom: T("Propose des places", "Lec'hioù da ginnig"), court: T("Je propose", "Kinnig a ran"), c: "#2f7d4e" },
-      cherche: { nom: T("Cherche une voiture", "Klask ur c'harr"), court: T("Je cherche", "Klask a ran"), c: "#d0702b" }
+      cherche: { nom: T("Cherche une voiture", "Klask ur c'harr"), court: T("Je cherche", "Klask a ran"), c: "#a85a1e" }
     };
     var caches = {};
     function quand(t) {
@@ -1088,4 +1088,19 @@
   window.addEventListener("scroll", surDefilement, { passive: true });
   surDefilement();
   document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && document.documentElement.classList.contains("menu-ouvert")) $(".burger").click(); });
+
+  /* Accessibilité (RGAA 13.2) : prévenir qu'un lien ouvre une nouvelle fenêtre.
+     Surveille aussi les contenus ajoutés plus tard (cartes, bulles, filtres). */
+  function marquerNouvellesFenetres() {
+    $$('a[target="_blank"]').forEach(function (a) {
+      var s = a.querySelector(".sr-fenetre");
+      var txt = " (" + T("nouvelle fenêtre", "prenestr nevez") + ")";
+      if (!s) { s = document.createElement("span"); s.className = "sr sr-fenetre"; a.appendChild(s); }
+      if (s.textContent !== txt) s.textContent = txt;
+    });
+  }
+  marquerNouvellesFenetres();
+  var attenteFenetres;
+  new MutationObserver(function () { clearTimeout(attenteFenetres); attenteFenetres = setTimeout(marquerNouvellesFenetres, 150); })
+    .observe(document.body, { childList: true, subtree: true });
 })();
