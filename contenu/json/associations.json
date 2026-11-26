@@ -1,0 +1,95 @@
+{
+  "associationsFiches": [
+    {
+      "nom": "Les Cartes blanches",
+      "president": "Anne Le Borgne-David, fondatrice et présidente",
+      "resume": "Chaque mois, on donne « carte blanche » à un habitant ou à un invité pour partager une passion, un savoir-faire ou un voyage : conférence, récital, exposition, sortie nature ou atelier. Entrée gratuite, et chacun apporte un gâteau ou une boisson à partager.",
+      "rendezVous": [
+        "Le dernier dimanche du mois à 15 h, sauf en juillet et en décembre",
+        "Fin août : la rando nocturne gourmande et contée, avec les Sangliers de Quénécan",
+        "Fin septembre : « Les Cartes blanches fêtent le livre »"
+      ],
+      "email": "lescartesblanches@yahoo.com",
+      "couleur": "#2b5f6a"
+    },
+    {
+      "nom": "Comité des fêtes",
+      "president": "Stéphane Aupied, président",
+      "resume": "Le comité anime le bourg toute l'année : couscous de printemps et d'automne, chasse aux œufs, fête locale d'août et Noël des enfants. Ses bénéfices financent du matériel et des dons, par exemple aux Restos du cœur.",
+      "rendezVous": [
+        "Avril : couscous de printemps et chasse aux œufs de Pâques",
+        "Mi-août : fête locale, vide-grenier et concours de boules bretonnes en doublette",
+        "Novembre : couscous au profit des Restos du cœur",
+        "Décembre : Noël des enfants, avec spectacle et père Noël"
+      ],
+      "email": "",
+      "couleur": "#a85a1e"
+    },
+    {
+      "nom": "Les Sangliers de Quénécan",
+      "president": "Peter Commandeur, président",
+      "resume": "L'association organise la Fête de Quénécan et un repas ouvert sur le monde chaque printemps (Pérou en 2024, Inde en 2025). Sa randonnée nocturne en forêt, avec des étapes gourmandes jusqu'aux Forges des Salles, est devenue un rendez-vous incontournable.",
+      "rendezVous": [
+        "Mars : repas « ouvert sur le monde »",
+        "Fin août : Fête de Quénécan, avec la rando nocturne gourmande et contée le samedi, puis les véhicules des Trente Glorieuses et la guinguette le dimanche",
+        "Novembre : assemblée générale, ouverte aux bénévoles et aux sympathisants"
+      ],
+      "email": "lessangliersdequenecan@yahoo.com",
+      "couleur": "#4f6e42"
+    },
+    {
+      "nom": "Bretagne-Lituanie",
+      "president": "Margot Le Borgne, présidente",
+      "resume": "L'association fait vivre l'amitié entre la Bretagne et la Lituanie. Chaque été, la chanteuse lituanienne Skaidra Jančaitė vient en résidence : initiation aux sutartinės, les chants traditionnels lituaniens à plusieurs voix, puis concerts à l'église et aux Forges des Salles.",
+      "rendezVous": [
+        "Début juillet : fête de la Saint-Jean, avec concert",
+        "En été : soirées d'initiation au chant traditionnel lituanien"
+      ],
+      "email": "",
+      "couleur": "#b07a12"
+    },
+    {
+      "nom": "Comité paroissial",
+      "president": "Noëlle Rio et Marie-Rose Le Borgne",
+      "resume": "Le comité fait vivre l'église et les chapelles. Il organise la kermesse de juillet, les pardons et le repas paroissial offert en hiver, accompagné d'une quête pour une cause humanitaire.",
+      "rendezVous": [
+        "Février : repas paroissial offert",
+        "Juin : pardon de Saint-Joseph du Gouvello, avec le feu",
+        "Juillet : kermesse et pardon de Sainte-Brigitte",
+        "Août : pardon de Notre-Dame-des-Neiges",
+        "Décembre : concert de Noël à l'église, puis vin chaud"
+      ],
+      "email": "",
+      "couleur": "#7a4b6e"
+    }
+  ],
+  "cartesBlanches": [
+    { "date": "2019-10-27", "titre": "Les Bretons dans la Grande Guerre", "invite": "Yann Lagadec, historien à l'université Rennes 2" },
+    { "date": "2024-01-28", "titre": "Tellmarch le mendiant et autres histoires", "invite": "Laurent Dacquay et Xavier Peyrache, récital de textes de Victor Hugo à l'église" },
+    { "date": "2024-02-25", "titre": "Voyage en dessins", "invite": "Emmanuelle Boisson, dessinatrice" },
+    { "date": "2024-03-31", "titre": "Un p'tit vélow dans la tech", "invite": "Alban David et Pierre-Lucas Dupont : 5 200 km à vélo à travers l'Amérique du Sud" },
+    { "date": "2024-04-28", "titre": "Promenade géologique : 500 millions d'années d'histoire", "invite": "Yves Lagabrielle, géologue" },
+    { "date": "2024-05-26", "titre": "Naissance et essor de la vicomté des Rohan", "invite": "Victorien Leman, historien, pour la Fête de la Bretagne" },
+    { "date": "2024-06-30", "titre": "Fixer l'éternité dans un instant", "invite": "Océane Ghersin, jeune photographe brigittoise" },
+    { "date": "2024-08-24", "titre": "Rando nocturne gourmande et contée", "invite": "Avec les Sangliers de Quénécan et la Petite Voix du Sémaphore" },
+    { "date": "2025-09-26", "titre": "Les Cartes blanches fêtent le livre", "invite": "Trois jours d'auteurs et d'artisans du livre, avec Irène Frain pour marraine" },
+    { "date": "2025-10-26", "titre": "Médecine traditionnelle chinoise", "invite": "Émilie Barthez, praticienne" },
+    { "date": "2025-11-30", "titre": "Chansons et guitare", "invite": "Zadig Bellony, des duos Laoulan Bro et Double Voix" },
+    { "date": "2026-01-25", "titre": "L'activité d'une clétière", "invite": "Hélène Beauguion, fabricante de clés d'instruments à vent" },
+    { "date": "2026-02-22", "titre": "Musique des Andes", "invite": "Le groupe Alma andina, avec Yves Lagabrielle" },
+    { "date": "2026-04-26", "titre": "Le Secret du Vallon d'Enfer", "invite": "Yves de Brunhoff, sur le Chevalier de Rohan" },
+    { "date": "2026-05-30", "titre": "La 100e Carte blanche", "invite": "Un week-end de rétrospective pour fêter plus de dix ans de rendez-vous" }
+  ],
+  "documentsAsso": [
+    { "titre": "Bulletin municipal n°59", "date": "Juillet 2025", "detail": "Bretagne-Lituanie, la paroisse et les Cartes blanches", "url": "http://cdn2_4.reseaudespetitescommunes.fr/cities/658/documents/fsy0gu2cz8aku1.pdf" },
+    { "titre": "Bulletin municipal n°58", "date": "Janvier 2025", "detail": "Calendrier 2025 des associations et réunion des bureaux", "url": "http://cdn2_4.reseaudespetitescommunes.fr/cities/658/documents/jg9hj5wgecz416.pdf" },
+    { "titre": "Bulletin municipal n°57", "date": "Juillet 2024", "detail": "12 pages sur les associations et le Comice agricole", "url": "http://cdn2_4.reseaudespetitescommunes.fr/cities/658/documents/2gu3n5ytcgsdbgs.pdf" },
+    { "titre": "Berc'hediz n°8", "date": "Novembre 2025", "detail": "La revue des Brigittois", "url": "http://cdn2_4.reseaudespetitescommunes.fr/cities/658/documents/yzdj4ol4nulx480.pdf" },
+    { "titre": "Berc'hed Infos", "date": "Septembre 2025", "detail": "Programme de « Les Cartes blanches fêtent le livre »", "url": "http://cdn2_4.reseaudespetitescommunes.fr/cities/658/documents/zki7ndiw07jh01.pdf" },
+    { "titre": "Berc'hed Infos", "date": "Novembre 2025", "detail": "Couscous des Restos du cœur, assemblée générale des Sangliers", "url": "http://cdn2_4.reseaudespetitescommunes.fr/cities/658/documents/nu9alq5xinlo74.pdf" },
+    { "titre": "Berc'hed Infos", "date": "Avril 2026", "detail": "Chasse aux œufs, couscous de printemps, Carte blanche d'avril", "url": "http://cdn2_4.reseaudespetitescommunes.fr/cities/658/documents/wlev1nanruo57q.pdf" },
+    { "titre": "Ouest-France : la 100e Carte blanche", "date": "Mai 2026", "detail": "« Un petit village qui se bat pour la culture »", "url": "https://www.ouest-france.fr/bretagne/sainte-brigitte-56480/un-petit-village-qui-se-bat-pour-la-culture-plus-de-dix-ans-et-une-100e-carte-blanche-a-feter-a-sainte-brigitte-bc190df2-591a-11f1-85b1-345c98c474fd" },
+    { "titre": "Ouest-France : les bénévoles sur scène", "date": "Novembre 2025", "detail": "Les dix ans des Cartes blanches", "url": "https://www.ouest-france.fr/bretagne/sainte-brigitte-56480/les-benevoles-des-cartes-blanches-de-sainte-brigitte-vont-monter-sur-scene-avec-des-morceaux-inedits-d0f087ba-c9e5-11f0-ba45-4db149beed90" },
+    { "titre": "Affiche de la Carte blanche « Les Bretons dans la Grande Guerre »", "date": "Octobre 2019", "detail": "Publiée sur le blog Rosquelfen", "url": "https://rosquelfen-pj.blogspot.com/2019/10/carte-blanche-sainte-brigitte-morbihan.html" }
+  ]
+}

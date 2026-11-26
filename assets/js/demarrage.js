@@ -5,7 +5,7 @@
    assets/js/site.js.
    ===================================================================== */
 (function () {
-  var FICHIERS = ["reglages", "mairie", "vie-locale", "tarifs", "actualites", "lieux", "covoiturage", "bibliotheque-livres"];
+  var FICHIERS = ["reglages", "mairie", "vie-locale", "tarifs", "actualites", "lieux", "covoiturage", "bibliotheque-livres", "associations"];
   var S = window.SITE = window.SITE || {};
 
   function charger(nom) {

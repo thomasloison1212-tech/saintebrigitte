@@ -167,6 +167,48 @@ collections:
               - { name: role, label: Fonction, widget: string }
 
   # ------------------------------------------------------------------
+  - name: associations
+    label: Page Associations
+    icon: groups
+    files:
+      - name: associations
+        label: Fiches, Cartes blanches et documents
+        file: contenu/json/associations.json
+        format: json
+        fields:
+          - name: associationsFiches
+            label: Fiches des associations
+            label_singular: association
+            widget: list
+            summary: "{{fields.nom}}"
+            fields:
+              - { name: nom, label: Nom, widget: string }
+              - { name: president, label: "Président(e) ou responsable", widget: string, required: false }
+              - { name: resume, label: Présentation, widget: text }
+              - { name: rendezVous, label: Rendez-vous de l'année, widget: list, field: { name: rdv, label: Rendez-vous, widget: string }, required: false }
+              - { name: email, label: E-mail public de l'association, widget: string, required: false, hint: "Vide = contact par la mairie." }
+              - { name: couleur, label: Couleur du bandeau, widget: color, required: false }
+          - name: cartesBlanches
+            label: Cartes blanches
+            label_singular: Carte blanche
+            widget: list
+            summary: "{{fields.date}} — {{fields.titre}}"
+            fields:
+              - { name: date, label: Date, widget: datetime, time_format: false, date_format: "DD/MM/YYYY", format: "YYYY-MM-DD" }
+              - { name: titre, label: Titre, widget: string }
+              - { name: invite, label: "Invité(e) et sujet", widget: string, required: false }
+          - name: documentsAsso
+            label: Documents
+            label_singular: document
+            widget: list
+            summary: "{{fields.titre}} — {{fields.date}}"
+            fields:
+              - { name: titre, label: Titre, widget: string }
+              - { name: date, label: "Date (ex. Juillet 2025)", widget: string, required: false }
+              - { name: detail, label: Ce qu'on y trouve, widget: string, required: false }
+              - { name: url, label: Lien ou fichier, widget: file, required: true }
+
+  # ------------------------------------------------------------------
   - name: tarifs
     label: Tarifs & terrains
     icon: euro

@@ -78,6 +78,8 @@
     clic: '<path d="M9 4v8l-2-1.5a1.5 1.5 0 0 0-2 2.2L9.5 20h8l1.5-7-6-1.5V4a2 2 0 0 0-4 0z"/>',
     bulle: '<path d="M4 5h16v11H9l-5 4V5z"/><path d="M8 9h8M8 12h5"/>',
     croix: '<path d="M6 6l12 12M18 6L6 18"/>',
+    pause: '<path d="M9 6v12M15 6v12"/>',
+    lecture: '<path d="M8 5.5v13l11-6.5z"/>',
     valide: '<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/>',
     groupe: '<circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M2.5 19a5.5 5.5 0 0 1 11 0M10.5 19a5.5 5.5 0 0 1 11 0"/>'
   };
@@ -145,6 +147,7 @@
     ["mairie.html", "La mairie", "An ti-kêr"],
     ["demarches.html", "Démarches", "Kammedoù"],
     ["vie-locale.html", "Vie locale", "Buhez lec'hel"],
+    ["associations.html", "Associations", "Kevredigezhioù"],
     ["nature.html", "Nature", "Natur"],
     ["decouvrir.html", "Découvrir", "Dizoleiñ"],
     ["actualites.html", "Actualités", "Keleier"],
@@ -299,6 +302,31 @@
       }).join("");
     },
     carte: function (el) { installerCarte(el); },
+    /* Page Associations (contenu/json/associations.json) */
+    "cartes-blanches": function (el) {
+      var auj = new Date(); auj.setHours(0, 0, 0, 0);
+      el.innerHTML = (S.cartesBlanches || []).slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; }).map(function (c, i) {
+        var d = dateDe(c.date), avenir = d >= auj;
+        return '<li class="revele' + (avenir ? " cb-liste__avenir" : "") + '" style="--delai:' + Math.min(i * 0.04, 0.4) + 's"><time datetime="' + echap(c.date) + '">' + MOIS_COURT[LANGUE][d.getMonth()] + " " + d.getFullYear() + "</time>" +
+          "<div><strong>" + echap(T(c.titre)) + "</strong><span>" + echap(T(c.invite || "")) + "</span></div>" + (avenir ? '<em class="badge">' + T("À venir", "Da zont") + "</em>" : "") + "</li>";
+      }).join("");
+    },
+    "fiches-asso": function (el) {
+      el.innerHTML = (S.associationsFiches || []).map(function (a, i) {
+        return '<article class="asso revele" style="--c:' + echap(a.couleur || "#1f3a2e") + ";--delai:" + (i * 0.06) + 's">' +
+          "<h3>" + echap(a.nom) + "</h3>" + (a.president ? '<p class="asso__qui">' + echap(T(a.president)) + "</p>" : "") +
+          "<p>" + echap(T(a.resume || "")) + "</p>" +
+          ((a.rendezVous || []).length ? "<h4>" + T("Rendez-vous de l'année", "Emgavioù ar bloaz") + '</h4><ul class="liste-points">' + a.rendezVous.map(function (r) { return "<li>" + echap(T(r)) + "</li>"; }).join("") + "</ul>" : "") +
+          '<p class="asso__contact">' + (a.email ? '<a href="mailto:' + echap(a.email) + '">' + echap(a.email) + "</a>" : T("Contact par la mairie", "Darempred dre an ti-kêr") + ' · <a href="tel:0297276169">02 97 27 61 69</a>') + "</p></article>";
+      }).join("");
+    },
+    "documents-asso": function (el) {
+      el.innerHTML = (S.documentsAsso || []).map(function (d) {
+        var pdf = /\.pdf($|\?)/i.test(d.url || "");
+        return '<a class="doc revele" href="' + echap(d.url) + '" target="_blank" rel="noopener">' + icone(pdf ? "document" : "livre") +
+          "<span><strong>" + echap(T(d.titre)) + "</strong><small>" + echap(T(d.date || "")) + (d.detail ? " · " + echap(T(d.detail)) : "") + (pdf ? " · PDF" : "") + "</small></span></a>";
+      }).join("");
+    },
     bulletins: function (el) {
       el.innerHTML = (S.bulletins || []).map(function (b) {
         var href = b.fichier ? 'href="' + echap(b.fichier) + '" target="_blank" rel="noopener"' : 'href="contact.html"';
@@ -1100,6 +1128,26 @@
     });
   }
   marquerNouvellesFenetres();
+
+  /* Vidéo de fond de l'accueil : bouton pause obligatoire (RGAA 13.8),
+     et pas de lecture automatique si l'appareil demande moins d'animations. */
+  (function videoFond() {
+    var v = $("[data-video-fond]"), b = $("[data-video-pause]");
+    if (!v || !b) return;
+    var calme = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function maj() {
+      var enPause = v.paused;
+      b.innerHTML = icone(enPause ? "lecture" : "pause") + '<span class="sr">' + (enPause ? T("Lancer la vidéo", "Lañsañ ar video") : T("Mettre la vidéo en pause", "Ehanañ ar video")) + "</span>";
+      b.setAttribute("aria-pressed", enPause);
+    }
+    if (calme) { v.removeAttribute("autoplay"); v.pause(); }
+    b.hidden = false;
+    b.addEventListener("click", function () { if (v.paused) v.play(); else v.pause(); });
+    v.addEventListener("play", maj); v.addEventListener("pause", maj);
+    maj();
+    var autreLangue = window.surChangementLangue;
+    window.surChangementLangue = function () { if (autreLangue) autreLangue(); maj(); };
+  })();
   var attenteFenetres;
   new MutationObserver(function () { clearTimeout(attenteFenetres); attenteFenetres = setTimeout(marquerNouvellesFenetres, 150); })
     .observe(document.body, { childList: true, subtree: true });
